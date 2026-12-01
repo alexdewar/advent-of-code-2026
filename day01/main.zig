@@ -43,17 +43,28 @@ pub fn main(init: std.process.Init) !void {
         std.debug.panic("Input file must have at least {d} entries", .{ENTRIES_TO_USE});
     }
 
-    std.debug.print("Highest counts:\n", .{});
+    std.debug.print("PART 1\nHighest counts:\n", .{});
     var it = counts.iterator();
     var n: usize = 0;
-    var ids_mult: u32 = 1;
+    var max_ids_mult: u32 = 1;
+    var min_ids_mult: u32 = 1;
     while (it.next()) |entry| {
-        std.debug.print(" - ID {d}: {d}\n", .{ entry.key_ptr.*, entry.value_ptr.* });
+        var print = true;
+        if (n < ENTRIES_TO_USE) {
+            max_ids_mult *= entry.key_ptr.*;
+        } else if (n == ENTRIES_TO_USE) {
+            std.debug.print("Highest IDs multiplied: {d}\n", .{max_ids_mult});
+            std.debug.print("\n\nPART 2\nLowest counts:\n", .{});
+            print = false;
+        } else if (n >= counts.entries.len - ENTRIES_TO_USE) {
+            min_ids_mult *= entry.key_ptr.*;
+        } else {
+            print = false;
+        }
 
-        ids_mult *= entry.key_ptr.*;
         n += 1;
-        if (n == ENTRIES_TO_USE) break;
-    }
 
-    std.debug.print("IDs multiplied: {d}\n", .{ids_mult});
+        if (print) std.debug.print(" - ID {d}: {d}\n", .{ entry.key_ptr.*, entry.value_ptr.* });
+    }
+    std.debug.print("Lowest IDs multiplied: {d}\n", .{min_ids_mult});
 }
