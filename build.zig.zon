@@ -3,7 +3,7 @@
     .version = "0.0.0",
     .fingerprint = 0x7f74a1dd10e02614, // Changing this has security and trust implications.
     .minimum_zig_version = "0.17.1",
-    .dependencies = .{ .day01 = .{ .path = "day01" } },
+    .dependencies = .{ .day01 = .{ .path = "day01" }, .day02 = .{ .path = "day02" } },
     .paths = .{
         "build.zig",
         "build.zig.zon",
