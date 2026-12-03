@@ -5,8 +5,9 @@ const Allocator = std.mem.Allocator;
 const PATTERN = "roygbv";
 
 pub fn run_day02(io: Io, allocator: Allocator, file_path: [:0]const u8) !void {
-    const input = try read_file(io, allocator, file_path);
-    defer allocator.free(input);
+    const raw = try read_file(io, allocator, file_path);
+    defer allocator.free(raw);
+    const input = std.mem.trim(u8, raw, &std.ascii.whitespace);
 
     const dist = total_distance(input);
     std.debug.print("Total distance: {d}\n", .{dist});
