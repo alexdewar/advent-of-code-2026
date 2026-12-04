@@ -1,6 +1,12 @@
 .{
     .name = .day03,
     .version = "0.0.0",
+    .dependencies = .{
+        .num = .{
+            .url = "https://github.com/muhammad-fiaz/num.zig/archive/refs/tags/0.0.4.tar.gz",
+            .hash = "num-0.0.4-dy0ZdsqoCADsKFjNx7sLxl2zbQ3FD0EnppQYc_AJDEBU",
+        },
+    },
     .fingerprint = 0x12bcb2cc5d02292b, // Changing this has security and trust implications.
     .minimum_zig_version = "0.17.1",
     .paths = .{ "build.zig", "build.zig.zon", "." },
