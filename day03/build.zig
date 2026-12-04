@@ -18,6 +18,11 @@ pub fn build(b: *std.Build) void {
             .imports = &.{},
         }),
     });
+    const num_dep = b.dependency("num", .{
+        .target = target,
+        .optimize = optimize,
+    });
+    exe.root_module.addImport("num", num_dep.module("num"));
 
     b.installArtifact(exe);
 
